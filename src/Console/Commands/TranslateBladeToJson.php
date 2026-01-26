@@ -61,6 +61,8 @@ class TranslateBladeToJson extends Command
 
     protected function translate(string $text, string $targetLocale, string $provider): string
     {
+        $sourceLocale = config('locale-generator.source_locale', 'en');
+
         if ($provider === 'google') {
             try {
                 $keyFilePath = config('locale-generator.google_translate.key_file');
@@ -75,18 +77,25 @@ class TranslateBladeToJson extends Command
                 $request = (new TranslateTextRequest())
                     ->setContents([$text])
                     ->setTargetLanguageCode($targetLocale)
-                    ->setSourceLanguageCode('en')
-                    ->setParent($client::locationName(config('locale-generator.google_translate.project_id'), 'global'));
+                    ->setSourceLanguageCode($sourceLocale)
+                    ->setParent(
+                        $client::locationName(
+                            config('locale-generator.google_translate.project_id'),
+                            'global'
+                        )
+                    );
 
                 $response = $client->translateText($request);
-
                 $translations = $response->getTranslations();
+
                 return $translations[0]->getTranslatedText() ?? $text;
             } catch (\Exception $e) {
                 $this->error("Translation failed for {$text}: " . $e->getMessage());
                 return $text;
             }
-        } elseif ($provider === 'deepl') {
+        }
+
+        if ($provider === 'deepl') {
             try {
                 $apiKey = config('locale-generator.deepl_api_key');
                 if (!$apiKey) {
@@ -98,7 +107,7 @@ class TranslateBladeToJson extends Command
                 ])->post('https://api-free.deepl.com/v2/translate', [
                     'text' => [$text],
                     'target_lang' => strtoupper($targetLocale),
-                    'source_lang' => 'EN',
+                    'source_lang' => strtoupper($sourceLocale),
                 ])->throw()->json();
 
                 return $response['translations'][0]['text'] ?? $text;

@@ -5,6 +5,20 @@ It optionally integrates with **Google Cloud Translate** or **DeepL** to provide
 
 ---
 
+## Updates
+
+### v1.2.0
+**Added dynamic source locale support**
+
+- The source language for translations is now configurable.
+- The package automatically uses the application’s default locale as the source language.
+- This allows seamless translation workflows for projects that do not use English as the base language.
+
+#### New Configuration Option
+```php
+'source_locale' => env('APP_LOCALE', 'en'),
+```
+
 ## Installation
 
 ```bash

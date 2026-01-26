@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'source_locale' => env('APP_LOCALE', 'en'), // Default Language
     'views_path' => env('LOCALE_GENERATOR_VIEWS_PATH', resource_path('views')),
     'google_translate' => [
         'key_file' => env('GOOGLE_TRANSLATE_KEY_FILE', storage_path('app/google-credentials.json')),
