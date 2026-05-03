@@ -1,5 +1,7 @@
 # Locale Generator
 
+![Laravel Installer](https://eiitechsolutions.com/storage/packages/locale-generator/banner.webp)
+
 **Locale Generator** is a Laravel Artisan command that simplifies multilingual development by automatically extracting translation strings (`__()`, `trans()`, `@lang()`, `trans_choice()`) from Blade templates and generating JSON language files.  
 It optionally integrates with **Google Cloud Translate** or **DeepL** to provide instant translations, helping you speed up localization workflows.
 
@@ -18,6 +20,7 @@ composer require eii/locale-generator
 ## Setup
 
 1. **Publish Configuration**:
+
    ```bash
    php artisan vendor:publish --tag=config
    ```
@@ -63,13 +66,17 @@ php artisan lang:extract mail.notification --locales=fr,es --translate=deepl
 - `--cleanup`: Remove obsolete translation keys from JSON files that are no longer found in any of your Blade views.
 
 ### Cleanup Example
+
 Over time, your translation files may collect obsolete strings that were deleted from your Blade files. The script will automatically warn you if it detects unused translations. To safely remove them:
+
 ```bash
 php artisan lang:extract welcome --locales=fr --cleanup
 ```
 
 ### Dry Run Example
+
 If you want to preview the extraction and translation without modifying any JSON files, use the `--dry-run` flag:
+
 ```bash
 php artisan lang:extract welcome --locales=fr --dry-run
 ```
@@ -77,6 +84,7 @@ php artisan lang:extract welcome --locales=fr --dry-run
 ## Configuration
 
 Edit `config/locale-generator.php` to customize:
+
 - `views_path`: Directory for Blade files (default: `resources/views`).
 - `google_translate.key_file`: Path to Google Cloud service account JSON key.
 - `google_translate.project_id`: Google Cloud project ID.
