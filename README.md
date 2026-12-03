@@ -1,6 +1,6 @@
 # Locale Generator
 
-![Laravel Installer](https://eiitechsolutions.com/storage/packages/locale-generator/banner.webp)
+![Laravel Installer](docs/images/laravel-locale-generator.png)
 
 **Locale Generator** is a Laravel Artisan command that simplifies multilingual development by automatically extracting translation strings (`__()`, `trans()`, `@lang()`, `trans_choice()`) from Blade templates and generating JSON language files.  
 It optionally integrates with **Google Cloud Translate** or **DeepL** to provide instant translations, helping you speed up localization workflows.
